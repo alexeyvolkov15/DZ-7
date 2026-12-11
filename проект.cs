@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 
@@ -10,8 +11,11 @@ enum TaskType
 
 class Task
 {
-    public string Name;
-    public TaskType Type;
+    private string name; // Приватное поле
+    private TaskType type; // Приватное поле
+
+    public string Name { get; private set; } // Свойство для чтения
+    public TaskType Type { get; private set; } // Свойство для чтения
 
     public Task(string name, TaskType type)
     {
@@ -22,10 +26,13 @@ class Task
 
 class Worker
 {
-    public string Name;
-    public TaskType Type;
+    private string name; // Приватное поле
+    private TaskType type; // Приватное поле
 
-    private List<Worker> managers = new List<Worker>();
+    public string Name { get; private set; } // Свойство для чтения
+    public TaskType Type { get; private set; } // Свойство для чтения
+
+    private List<Worker> managers = new List<Worker>(); // Закрытый список начальников
 
     public Worker(string name, TaskType type)
     {
